@@ -1,0 +1,12 @@
+# Environment variables / secrets
+.env
+.env.*
+
+# Go build outputs
+*.exe
+*.test
+*.out
+
+# IDE
+.vscode/
+.idea/

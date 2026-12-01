@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Siswa</title>
+</head>
+<body>
+    <h1>Tambah Siswa</h1>
+
+    <form action="/create" method="POST">
+    {{.CSRF}}
+        <label>Nama:</label>
+        <input type="text" name="name" required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Jurusan:</label>
+        <select name="major_id" required>
+            {{range .Majors}}
+            <option value="{{.ID}}">{{.Name}}</option>
+            {{end}}
+        </select>
+        <br><br>
+
+        <button type="submit">Simpan</button>
+    </form>
+
+    <br>
+    <a href="/">Kembali</a>
+</body>
+</html>

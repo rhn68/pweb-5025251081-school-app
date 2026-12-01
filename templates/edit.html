@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Siswa</title>
+</head>
+<body>
+    <h1>Edit Siswa</h1>
+
+    <form action="/edit" method="POST">
+        {{.CSRF}}
+        <input type="hidden" name="id" value="{{.ID}}">
+
+        <label>Nama:</label>
+        <input type="text" name="name" value="{{.Name}}" required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" value="{{.Email}}" required>
+        <br><br>
+
+        <label>Jurusan:</label>
+        <select name="major_id">
+            {{range .Majors}}
+            <option value="{{.ID}}" {{if eq .ID $.MajorID}}selected{{end}}>
+                {{.Name}}
+            </option>
+            {{end}}
+        </select>
+        <br><br>
+
+        <button type="submit">Simpan Perubahan</button>
+    </form>
+
+    <a href="/">Kembali</a>
+</body>
+</html>

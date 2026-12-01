@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School App</title>
+</head>
+<body>
+    <h1>Daftar Siswa</h1>
+    <form action="/logout" method="POST">
+        {{.CSRF}}
+        <button type="submit">Logout</button>
+    </form>
+    <br>
+
+    <a href="/create">Tambah Siswa</a>
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Email</th>
+            <th>Jurusan</th>
+            <th>Aksi</th>
+        </tr>
+
+        {{range .Students}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Name}}</td>
+            <td>{{.Email}}</td>
+            <td>{{.Major}}</td>
+                <td>
+                    <a href="/edit?id={{.ID}}">Edit</a>
+
+                    {{if eq $.Role "Admin"}}
+                    <form action="/delete" method="POST">
+                        {{$.CSRF}}
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button type="submit">Delete</button>
+                    </form>
+                    {{end}}
+                </td>
+        </tr>
+        {{end}}
+    </table>
+</body>
+</html>
